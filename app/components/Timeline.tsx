@@ -49,18 +49,32 @@ export function Experience() {
         <SectionHeader subtitle="Career" title="Professional Experience" />
         <div className="border-l-2 border-red-500 ml-4 pl-8 space-y-12">
           <TimelineItem 
-            icon={<FiBriefcase className="bg-red-500 text-white"/>} 
-            date="January 2025 - January 12, 2026" 
-            title="Full Stack Web Developer" 
-            sub="Nexelix, Havelian" 
-            desc="Developed responsive web applications using Next.js, React, and Tailwind CSS. Built RESTful APIs, managed MongoDB databases, and implemented modern web development best practices." 
+            icon={<FiBriefcase className="bg-purple-600 text-white"/>} 
+            date="Aug. 2025 – Jan. 2026" 
+            title="Web Development Intern" 
+            sub="Nexelix" 
+            desc="Built responsive web interfaces and contributed to the development of web applications using modern frontend technologies. Assisted with component implementation, API integration, and application functionality while following practical development workflows. Collaborated with the development team to test features and improve the overall user experience." 
           />
           <TimelineItem 
-            icon={<FiBriefcase className="bg-gray-800 text-white"/>} 
-            date="2024 - Present" 
-            title="Machine Learning Developer" 
-            sub="Freelance" 
-            desc="Training deep learning models for computer vision and analyzing datasets with Python, Pandas, and NumPy." 
+            icon={<FiBriefcase className="bg-yellow-600 text-white"/>} 
+            date="Mar. 2026 – Apr. 2026" 
+            title="Technical Mentor / Instructor" 
+            sub="Digital Dreams Academy & Software House" 
+            desc="Mentored interns in web development and programming. Guided students through practical coding projects and technical problem-solving. Conducted hands-on sessions and provided code reviews and technical support." 
+          />
+          <TimelineItem 
+            icon={<FiBriefcase className="bg-red-500 text-white"/>} 
+            date="Apr. 2026 – May 2026" 
+            title="AI/ML Engineering Intern" 
+            sub="DevelopersHub Corporation · Remote" 
+            desc="Worked on Machine Learning, Deep Learning, and Data Analysis projects. Applied data preprocessing, model training, and evaluation techniques. Contributed to AI/ML solutions and technical workflows. Recognized with the Best Intern Award (DHC-471) for outstanding skills and significant contributions throughout the program." 
+          />
+          <TimelineItem 
+            icon={<FiBriefcase className="bg-blue-600 text-white"/>} 
+            date="Jun. 2026 – Jul. 2026" 
+            title="Full Stack Web Developer & Technical Mentor" 
+            sub="Nexelix, Havelian, Pakistan" 
+            desc="Worked on both frontend and backend development of web applications, building responsive interfaces and implementing backend functionality. Contributed to application features across the full development stack while applying practical coding and debugging practices. Alongside development work, trained and mentored interns in frontend development, teaching practical frontend concepts and coding practices. Guided interns through development tasks, reviewed their work, and provided technical support throughout implementation." 
           />
         </div>
       </div>

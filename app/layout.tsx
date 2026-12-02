@@ -6,13 +6,13 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://saad-portfolio-6xys.vercel.app'),
-  title: 'Saad Abbasi - Full Stack Developer & Machine Learning Engineer',
-  description: 'Portfolio of Saad Abbasi - Full Stack Developer specializing in React, Next.js, Node.js, and Machine Learning. Building modern web applications and AI solutions.',
-  keywords: ['Full Stack Developer', 'Machine Learning', 'React', 'Next.js', 'Node.js', 'Python', 'TypeScript', 'Portfolio'],
+  title: 'Saad Abbasi - Full-Stack Developer, AI/ML Engineer & Shopify Developer',
+  description: 'Portfolio of Saad Abbasi - Full-stack, mobile, AI/ML, generative AI, and Shopify developer building web applications and e-commerce stores.',
+  keywords: ['Full-Stack Developer', 'AI/ML Engineer', 'Shopify Developer', 'React', 'Next.js', 'React Native', 'Node.js', 'Python', 'TypeScript', 'Portfolio'],
   authors: [{ name: 'Saad Abbasi' }],
   openGraph: {
-    title: 'Saad Abbasi - Full Stack Developer & ML Engineer',
-    description: 'Portfolio showcasing web development and machine learning projects',
+    title: 'Saad Abbasi - Full-Stack Developer, AI/ML Engineer & Shopify Developer',
+    description: 'Portfolio showcasing web, mobile, AI/ML, and Shopify development projects',
     type: 'website',
     locale: 'en_US',
     images: [
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
         url: '/images/main_images/Creatix.jpg',
         width: 1200,
         height: 630,
-        alt: 'Saad Abbasi - Full Stack Developer',
+        alt: 'Saad Abbasi - Full-Stack, AI/ML, and Shopify Developer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Saad Abbasi - Full Stack Developer',
-    description: 'Portfolio of a Full Stack Developer & Machine Learning Engineer',
+    title: 'Saad Abbasi - Full-Stack Developer, AI/ML Engineer & Shopify Developer',
+    description: 'Portfolio showcasing full-stack, mobile, AI/ML, and Shopify development',
     images: ['/images/main_images/Creatix.jpg'],
   },
   robots: {
@@ -38,9 +38,6 @@ export const metadata: Metadata = {
     icon: '/favicon.ico',
     shortcut: '/favicon-16x16.png',
     apple: '/apple-touch-icon.png',
-  },
-  verification: {
-    google: 'your-google-verification-code',
   },
 };
 

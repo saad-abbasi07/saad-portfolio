@@ -114,9 +114,9 @@ export const teamFlowCaseStudy: CaseStudyData = {
   lessons: [
     "Early performance testing revealed critical bottlenecks that shaped the entire architecture decisions",
     "Real-time features require careful consideration of offline scenarios and conflict resolution",
-    "User feedback loops are essential for complex collaboration tools - built in analytics from day one",
+    "User feedback loops are essential for complex collaboration tools. Build analytics in from day one.",
     "Scalability planning should begin at the architecture stage, not as an afterthought",
-    "Security in collaboration tools goes beyond authentication - need to consider data privacy and compliance"
+    "Security in collaboration tools goes beyond authentication. Data privacy and compliance also matter."
   ],
   links: {
     github: "https://github.com/saad-abbasi07/TeamFlow-Collaboration-Platform",
@@ -201,11 +201,11 @@ export const ecommerceCaseStudy: CaseStudyData = {
     }
   ],
   lessons: [
-    "E-commerce requires obsessive focus on performance - every 100ms improvement impacts conversion rates",
-    "Payment security is non-negotiable - invest in proper compliance and security measures from the start",
-    "Mobile-first design is essential - over 70% of traffic comes from mobile devices",
-    "Analytics should be built-in, not bolted on - they drive business decisions and optimization",
-    "Inventory management complexity grows exponentially with business size - plan for scalability"
+    "E-commerce requires careful attention to performance. Even small improvements can affect conversion rates.",
+    "Payment security is essential. Put compliance and data protection in place from the start.",
+    "Mobile-first design matters, since much of the traffic comes from mobile devices.",
+    "Build analytics into the product so they can inform business decisions and improvements.",
+    "Inventory management gets more complex as a business grows, so plan for scale."
   ],
   links: {
     github: "https://github.com/saad-abbasi07/ecommerce-estore-nextjs",

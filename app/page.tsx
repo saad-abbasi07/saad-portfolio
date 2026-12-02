@@ -90,10 +90,10 @@ interface TimelineItemProps {
 const slides = [
   {
     id: 1,
-    title: "Hi!",
-    subtitle: "I'm Saad",
-    highlight: "Full Stack Software Engineer",
-    description: "I design full-stack web apps and ML solutions that help businesses increase efficiency and scale. Built 10+ live projects with 1000+ users.",
+    title: "Web, Mobile &",
+    subtitle: "AI Solutions",
+    highlight: "Full-Stack Developer | AI/ML Engineer | Shopify Developer",
+    description: "I build web applications with React, Next.js, Node.js, and TypeScript, plus mobile apps with React Native. My work also includes machine learning in Python, generative AI integrations, and Shopify development for e-commerce.",
     buttonText: "Download My CV",
     image: "/images/main_images/professional-profile.png",
     action: "cv"
@@ -111,6 +111,19 @@ const slides = [
 ];
 
 const webProjects: Project[] = [
+  {
+    title: "ServiceDesk Intelligence - AI-Powered Service Desk Platform",
+    description: "An AI-powered Service Desk Management Platform built with Next.js, TypeScript, MongoDB, and Google Gemini API. Features secure authentication, multi-user data isolation, ticket management, customer management, AI-powered ticket analysis, dashboard analytics, and user settings.",
+    technologies: ["Next.js", "React", "TypeScript", "MongoDB", "Mongoose", "Tailwind CSS", "Google Gemini API"],
+    github: "https://github.com/saad-abbasi07/servicedesk-intelligence",
+    image: "/images/projects_images/servicedesk-intelligence.png",
+    demo: "https://servicedesk-intelligence.vercel.app",
+    featured: true,
+    links: [
+      { label: "Live Demo", url: "https://servicedesk-intelligence.vercel.app", type: "demo" },
+      { label: "GitHub", url: "https://github.com/saad-abbasi07/servicedesk-intelligence", type: "github" }
+    ]
+  },
   // ── 1. Top Flagship: JobMatch AI (Big Card) ──────────────────────────────
   {
     title: "JobMatch AI - Full Stack Job Application Platform",
@@ -215,17 +228,6 @@ const webProjects: Project[] = [
       { label: "GitHub", url: "https://github.com/saad-abbasi07/FoodieOrder", type: "github" }
     ]
   },
-  // ── 9. Shopify Theme ────────────────────────────────────────────────────
-  {
-    title: "Shopify Theme",
-    description: "Milano Shopify Theme - Full-stack React/Node solution with responsive UI and demo showcase. Built authentication, responsive layouts, and demo card features using Tailwind CSS and MongoDB.",
-    technologies: ["React", "Node.js", "Express", "Tailwind", "MongoDB"],
-    github: "https://github.com/saad-abbasi07/shopify-theme",
-    image: "/images/projects_images/shopifyTheme.png",
-    links: [
-      { label: "GitHub", url: "https://github.com/saad-abbasi07/shopify-theme", type: "github" }
-    ]
-  },
   // ── 10. Weather App ─────────────────────────────────────────────────────
   {
     title: "Weather App",
@@ -305,6 +307,31 @@ const webProjects: Project[] = [
     image: "/images/projects_images/university-portal.png",
     links: [
       { label: "GitHub", url: "https://github.com/saad-abbasi07/university-portal", type: "github" }
+    ]
+  }
+];
+
+const shopifyProjects: Project[] = [
+  {
+    title: "NORTHLINE MEN - Men's Fashion E-commerce Store",
+    description: "A men's fashion e-commerce storefront developed using Shopify. I worked on store setup, product and collection management, product sizes and variants, inventory configuration, Dawn theme customization, responsive storefront layout, and contact and newsletter sections.",
+    technologies: ["Shopify", "Dawn Theme", "E-commerce Store Setup", "Theme Customization", "Product Management", "Collections", "Inventory Management", "Responsive Design"],
+    image: "/images/projects_images/northline-men.png",
+    demo: "https://northline-men.myshopify.com",
+    links: [
+      { label: "Live Store", url: "https://northline-men.myshopify.com", type: "external" },
+      { label: "GitHub", url: "https://github.com/saad-abbasi07/northline-men-shopify-store", type: "github" }
+    ]
+  },
+  {
+    title: "NESTORA - Home Decor & Lifestyle Store",
+    description: "A home decor and lifestyle e-commerce store developed using Shopify Horizon. Includes complete store setup, customized homepage sections, product descriptions and images, product categories and collections, pricing, inventory, shipping configuration, mobile navigation, shopping cart functionality, store policies, basic SEO, and consistent branding.",
+    technologies: ["Shopify", "Horizon Theme", "E-commerce Store Setup", "Theme Customization", "Product Management", "Collections", "Inventory and Shipping Configuration", "Responsive Design", "Basic SEO"],
+    image: "/images/projects_images/nestora.png",
+    demo: "https://nestora-691uekmw.myshopify.com",
+    links: [
+      { label: "Live Store", url: "https://nestora-691uekmw.myshopify.com", type: "external" },
+      { label: "GitHub", url: "https://github.com/saad-abbasi07/nestora-shopify-store", type: "github" }
     ]
   }
 ];
@@ -421,6 +448,7 @@ export default function Page() {
   const [toastType, setToastType] = useState<'success' | 'error'>('success');
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<typeof teamFlowCaseStudy | null>(null);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [activeProjectCategory, setActiveProjectCategory] = useState<'web' | 'mobile' | 'ai' | 'shopify'>('web');
   const { theme } = useTheme();
 
   // Certificates data
@@ -646,7 +674,9 @@ export default function Page() {
             >
               <p><strong className={`font-bold text-lg ${
                 theme === 'dark' ? 'text-white' : 'text-black'
-              }`}>I'm Saad Abbasi,</strong> a Full Stack Developer and Machine Learning Engineer passionate about building responsive web applications and intelligent ML solutions. I specialize in modern web technologies and data-driven development to create impactful digital experiences.</p>
+              }`}>I'm Saad Abbasi,</strong> a Full-Stack Developer, AI/ML Engineer, and Shopify Developer.</p>
+              <p>I develop web applications using React, Next.js, Node.js, and TypeScript, as well as cross-platform mobile applications with React Native. I also build machine learning solutions using Python, integrate Generative AI into applications, and develop Shopify stores with a focus on store setup, theme customization, and e-commerce functionality.</p>
+              <p>My work covers different areas of software development, from building full-stack applications and backend systems to developing practical AI solutions and e-commerce experiences.</p>
             </motion.div>
             <motion.div className="grid grid-cols-2 gap-4"
               initial={{ opacity: 0, x: 30 }}
@@ -666,10 +696,10 @@ export default function Page() {
             transition={{ duration: 0.5, delay: 0.4 }}
             viewport={{ once: true }}
           >
-            <ExpertiseCard icon={<FiMonitor />} title="Full Stack" color="border-b-[#2c98f0]" />
-            <ExpertiseCard icon={<FiCpu />} title="Machine Learning" color="border-b-[#ec5453]" />
-            <ExpertiseCard icon={<FiPieChart />} title="Data Analysis" color="border-b-[#f9bf3f]" />
-            <ExpertiseCard icon={<FiDatabase />} title="Deployment" color="border-b-[#a84cb8]" />
+            <ExpertiseCard icon={<FiMonitor />} title="Full-Stack & Mobile" color="border-b-[#2c98f0]" />
+            <ExpertiseCard icon={<FiCpu />} title="AI & Machine Learning" color="border-b-[#ec5453]" />
+            <ExpertiseCard icon={<FiPieChart />} title="Generative AI" color="border-b-[#f9bf3f]" />
+            <ExpertiseCard icon={<FiDatabase />} title="Shopify Development" color="border-b-[#a84cb8]" />
           </motion.div>
         </div>
       </motion.section>
@@ -704,6 +734,7 @@ export default function Page() {
             <ServiceItem icon={<FiCpu color="#ec5453"/>} title="Machine Learning" desc="Data analysis, feature engineering, and predictive models using Python, TensorFlow, and scikit-learn." />
             <ServiceItem icon={<FiSmartphone color="#f9bf3f"/>} title="Mobile Development" desc="Cross-platform mobile applications using React Native for iOS and Android with native performance." />
             <ServiceItem icon={<FiDatabase color="#a84cb8"/>} title="API Development" desc="RESTful APIs, backend solutions, and database integration with Express.js and secure authentication." />
+            <ServiceItem icon={<FiLayers color="#95bf47"/>} title="Shopify Development" desc="Shopify store setup, theme customization, product management, inventory configuration, and responsive storefronts." />
           </motion.div>
         </div>
       </motion.section>
@@ -761,7 +792,7 @@ export default function Page() {
                 icon={<SiNextdotjs className="text-gray-800 dark:text-white" />}
                 projects={[
                   { title: "Ecommerce Store", link: "https://ecommerce-estore-nextjs.vercel.app/" },
-                  { title: "Portfolio", link: "#" }
+                  { title: "Portfolio", link: "#work" }
                 ]}
               />
               <SkillBar 
@@ -802,6 +833,33 @@ export default function Page() {
                   { title: "fb-mini-app", link: "https://github.com/saad-abbasi07/fb-mini-app" }
                 ]}
               />
+              <SkillBar skill="JavaScript / HTML / CSS" percentage={90} color="bg-blue-500" icon={<SiJavascript className="text-yellow-500" />} projects={[{ title: "Web Projects", link: "#work" }]} />
+              <SkillBar skill="React Native / Expo" percentage={88} color="bg-blue-500" icon={<FiSmartphone className="text-blue-400" />} projects={[{ title: "Mobile Applications", link: "#work" }]} />
+              <SkillBar skill="FastAPI / REST APIs" percentage={84} color="bg-blue-500" icon={<FiCpu className="text-green-500" />} projects={[{ title: "AI / ML Projects", link: "#work" }]} />
+            </div>
+          </motion.div>
+
+          {/* Shopify Development Skills */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            viewport={{ once: true }}
+            className="mb-16"
+          >
+            <div className="flex items-center gap-4 mb-8 pb-4 border-b-2 border-gray-200 dark:border-gray-700">
+              <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-lg">
+                <FiLayers className="text-white text-xl" />
+              </div>
+              <h3 className="text-2xl font-black text-green-600 dark:text-green-400 uppercase tracking-wider">Shopify Development</h3>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <SkillBar skill="Shopify Store Development" percentage={88} color="bg-green-500" icon={<FiLayers className="text-green-500" />} projects={[{ title: "NORTHLINE MEN", link: "https://northline-men.myshopify.com" }, { title: "NESTORA", link: "https://nestora-691uekmw.myshopify.com" }]} />
+              <SkillBar skill="Dawn & Horizon Themes" percentage={86} color="bg-green-500" icon={<FiLayers className="text-green-500" />} projects={[{ title: "NORTHLINE MEN", link: "https://northline-men.myshopify.com" }, { title: "NESTORA", link: "https://nestora-691uekmw.myshopify.com" }]} />
+              <SkillBar skill="Theme Customization" percentage={88} color="bg-green-500" icon={<FiCode className="text-green-500" />} projects={[{ title: "Shopify Stores", link: "#work" }]} />
+              <SkillBar skill="Products, Collections & Inventory" percentage={90} color="bg-green-500" icon={<FiDatabase className="text-green-500" />} projects={[{ title: "Shopify Stores", link: "#work" }]} />
+              <SkillBar skill="Responsive Storefront Design" percentage={89} color="bg-green-500" icon={<FiSmartphone className="text-green-500" />} projects={[{ title: "Shopify Stores", link: "#work" }]} />
+              <SkillBar skill="Store Setup & Basic SEO" percentage={82} color="bg-green-500" icon={<FiZap className="text-green-500" />} projects={[{ title: "NESTORA", link: "https://nestora-691uekmw.myshopify.com" }]} />
             </div>
           </motion.div>
 
@@ -858,13 +916,15 @@ export default function Page() {
                   { title: "SmartSpend-AI", link: "https://github.com/saad-abbasi07/SmartSpend-AI" }
                 ]}
               />
+              <SkillBar skill="XGBoost" percentage={84} color="bg-red-500" icon={<FiCpu className="text-red-400" />} projects={[{ title: "Machine Learning Projects", link: "#work" }]} />
+              <SkillBar skill="Generative AI / AI API Integrations" percentage={86} color="bg-red-500" icon={<FiCpu className="text-red-400" />} projects={[{ title: "ServiceDesk Intelligence", link: "#work" }]} />
               <SkillBar 
                 skill="OpenCV" 
                 percentage={75} 
                 color="bg-red-500" 
                 icon={<SiOpencv className="text-green-600" />}
                 projects={[
-                  { title: "Computer Vision Projects", link: "#" }
+                  { title: "Computer Vision Projects", link: "#work" }
                 ]}
               />
               <SkillBar 
@@ -926,7 +986,7 @@ export default function Page() {
                 color="bg-amber-500" 
                 icon={<SiAmazon className="text-orange-500" />}
                 projects={[
-                  { title: "Cloud Deployments", link: "#" }
+                  { title: "Cloud Deployments", link: "#work" }
                 ]}
               />
               <SkillBar 
@@ -944,7 +1004,7 @@ export default function Page() {
                 color="bg-amber-500" 
                 icon={<FiZap className="text-amber-400" />}
                 projects={[
-                  { title: "Automated Deployments", link: "#" }
+                  { title: "Automated Deployments", link: "#work" }
                 ]}
               />
             </div>
@@ -979,14 +1039,14 @@ export default function Page() {
           <div className="border-l-2 border-red-500 ml-4 pl-8 space-y-12">
             <TimelineItem 
               icon={<FiBriefcase className="bg-purple-600 text-white"/>} 
-              date="Aug. 2025 – Dec. 2025" 
-              title="AI / ML Engineering Intern"
-              sub="DevelopersHub Corporation" 
-              desc="Worked on Machine Learning, Deep Learning, and Data Analysis projects. Applied data preprocessing, model training, and evaluation techniques. Contributed to AI/ML solutions and technical workflows. Recognized with the Best Intern Award (DHC-471) for outstanding skills and significant contributions throughout the program." 
+              date="Aug. 2025 – Jan. 2026" 
+              title="Web Development Intern"
+              sub="Nexelix" 
+              desc="Built responsive web interfaces and contributed to the development of web applications using modern frontend technologies. Assisted with component implementation, API integration, and application functionality while following practical development workflows. Collaborated with the development team to test features and improve the overall user experience." 
             />
             <TimelineItem 
               icon={<FiBriefcase className="bg-yellow-600 text-white"/>} 
-              date="Jan. 2026 – Mar. 2026" 
+              date="Mar. 2026 – Apr. 2026" 
               title="Technical Mentor / Instructor" 
               sub="Digital Dreams Academy & Software House" 
               desc="Mentored interns in web development and programming. Guided students through practical coding projects and technical problem-solving. Conducted hands-on sessions and provided code reviews and technical support." 
@@ -994,9 +1054,16 @@ export default function Page() {
             <TimelineItem 
               icon={<FiBriefcase className="bg-red-500 text-white"/>} 
               date="Apr. 2026 – May 2026" 
-              title="Full Stack Web Developer"
-              sub="Nexelix - Havelian, Pakistan" 
-              desc="Built responsive web applications using Next.js, React, and Tailwind CSS. Developed backend APIs using Node.js, Express, TypeScript, and MongoDB. Built full-stack and React Native applications. Integrated AI/ML models into software applications." 
+              title="AI/ML Engineering Intern"
+              sub="DevelopersHub Corporation · Remote"
+              desc="Worked on Machine Learning, Deep Learning, and Data Analysis projects. Applied data preprocessing, model training, and evaluation techniques. Contributed to AI/ML solutions and technical workflows. Recognized with the Best Intern Award (DHC-471) for outstanding skills and significant contributions throughout the program." 
+            />
+            <TimelineItem 
+              icon={<FiBriefcase className="bg-blue-600 text-white"/>} 
+              date="Jun. 2026 – Jul. 2026" 
+              title="Full Stack Web Developer & Technical Mentor"
+              sub="Nexelix, Havelian, Pakistan"
+              desc="Worked on both frontend and backend development of web applications, building responsive interfaces and implementing backend functionality. Contributed to application features across the full development stack while applying practical coding and debugging practices. Alongside development work, trained and mentored interns in frontend development, teaching practical frontend concepts and coding practices. Guided interns through development tasks, reviewed their work, and provided technical support throughout implementation." 
             />
           </div>
         </div>
@@ -1014,81 +1081,65 @@ export default function Page() {
         viewport={{ once: true }}
       >
         <div className="max-w-7xl mx-auto">
-          <motion.div className="mb-20"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            viewport={{ once: true }}
-          >
-            <SectionHeader subtitle="My Work" title="Web Development Projects" />
-            <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <SectionHeader subtitle="My Work" title="Selected Projects" />
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" role="tablist" aria-label="Project categories">
+            {([
+              ['web', 'Web Development'],
+              ['mobile', 'Mobile Applications'],
+              ['ai', 'AI / ML'],
+              ['shopify', 'Shopify Development']
+            ] as const).map(([category, label]) => (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={activeProjectCategory === category}
+                onClick={() => setActiveProjectCategory(category)}
+                className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all ${
+                  activeProjectCategory === category
+                    ? 'bg-[#A855F7] text-white shadow-lg'
+                    : theme === 'dark'
+                      ? 'bg-gray-700 text-gray-200 hover:bg-gray-600'
+                      : 'bg-white text-gray-600 border border-gray-200 hover:border-[#A855F7] hover:text-[#A855F7]'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {activeProjectCategory === 'web' && (
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {webProjects.map((project, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-                  viewport={{ once: true }}
-                  className={project.featured ? "lg:col-span-2" : ""}
-                >
-                  <ProjectCard 
-                    project={project} 
-                    color="blue" 
-                    onCaseStudy={openCaseStudy}
-                  />
+                <motion.div key={project.title} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.04 }} className={project.featured ? 'lg:col-span-2' : ''}>
+                  <ProjectCard project={project} color="blue" onCaseStudy={openCaseStudy} />
                 </motion.div>
               ))}
             </motion.div>
-          </motion.div>
-
-          {/* Mobile Applications Section */}
-          <motion.div className="mb-20"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <SectionHeader subtitle="Mobile Apps" title="Mobile Applications" />
-            <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {mobileProjects.map((project, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-                  viewport={{ once: true }}
-                  className={project.featured ? "lg:col-span-2" : ""}
-                >
-                  <ProjectCard 
-                    project={project} 
-                    color="purple" 
-                  />
+          )}
+          {activeProjectCategory === 'mobile' && (
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {mobileProjects.map((project) => (
+                <motion.div key={project.title} className={project.featured ? 'lg:col-span-2' : ''}>
+                  <ProjectCard project={project} color="purple" />
                 </motion.div>
               ))}
             </motion.div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            viewport={{ once: true }}
-          >
-            <SectionHeader subtitle="AI & ML" title="Machine Learning Projects" />
-            <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {mlProjects.map((project, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                  viewport={{ once: true }}
-                >
-                  <ProjectCard project={project} color="green" />
-                </motion.div>
+          )}
+          {activeProjectCategory === 'ai' && (
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {mlProjects.map((project) => (
+                <ProjectCard key={project.title} project={project} color="green" />
               ))}
             </motion.div>
-          </motion.div>
+          )}
+          {activeProjectCategory === 'shopify' && (
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {shopifyProjects.map((project) => (
+                <ProjectCard key={project.title} project={project} color="blue" />
+              ))}
+            </motion.div>
+          )}
         </div>
       </motion.section>
 
@@ -1107,7 +1158,7 @@ export default function Page() {
             <p className={`text-center max-w-2xl mx-auto mb-12 text-lg ${
               theme === 'dark' ? 'text-gray-300' : 'text-gray-600'
             }`}>
-              Whether you have a project in mind, want to collaborate, or just want to chat about technology - I'm always excited to connect with fellow developers and innovative thinkers.
+              Whether you have a project in mind or want to collaborate, get in touch. I enjoy working with people to build useful web, mobile, AI, and e-commerce products.
             </p>
           </motion.div>
           
@@ -1369,7 +1420,7 @@ const TimelineItem = ({ icon, date, title, sub, desc }: TimelineItemProps) => {
         <span className="text-[#A855F7] font-bold text-xs uppercase tracking-widest">{date}</span>
         <h3 className={`text-xl font-black mt-2 ${
           theme === 'dark' ? 'text-white' : 'text-black'
-        }`}>{title} <span className="text-gray-400 font-normal"> - {sub}</span></h3>
+        }`}>{title} <span className="text-gray-400 font-normal">, {sub}</span></h3>
         <p className={`text-sm mt-4 leading-relaxed ${
           theme === 'dark' ? 'text-gray-300' : 'text-gray-500'
         }`}>{desc}</p>

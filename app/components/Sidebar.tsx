@@ -88,7 +88,7 @@ const Sidebar = () => {
             Saad Abbasi
           </h1>
           <p className="text-[12px] uppercase tracking-[1px] text-[#A855F7] font-semibold leading-normal px-2">
-            Full Stack Software Engineer
+            Full-Stack Developer | AI/ML Engineer | Shopify Developer
           </p>
         </div>
 

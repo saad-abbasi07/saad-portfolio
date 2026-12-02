@@ -35,17 +35,15 @@ export default function ProjectCard({ project, color = "blue", onCaseStudy, spec
   const isBlue = color === "blue";
   const isPurple = color === "purple";
   const { theme } = useTheme();
-  const [isHovered, setIsHovered] = useState(false);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const liveStoreLink = project.links?.find((link) => link.label === 'Live Store');
 
   return (
     <div 
       className={`rounded-2xl overflow-hidden flex flex-col h-full transition-all duration-300 hover:-translate-y-2 hover:shadow-xl group min-h-[400px] relative ${
         theme === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'
       } ${project.featured ? 'ring-2 ring-purple-500/30' : ''} ${specialWidth ? 'lg:col-span-2' : ''}`}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
     >
       {/* Content */}
       <div className="relative z-10 flex flex-col h-full">
@@ -61,7 +59,7 @@ export default function ProjectCard({ project, color = "blue", onCaseStudy, spec
         {project.demo && (
           <div className="absolute top-4 right-4 z-20">
             <span className="bg-[#A855F7] text-white text-[9px] font-bold px-2 py-1 rounded-full uppercase tracking-wider shadow-md">
-              Live Demo
+              {liveStoreLink ? 'Live Store' : 'Live Demo'}
             </span>
           </div>
         )}

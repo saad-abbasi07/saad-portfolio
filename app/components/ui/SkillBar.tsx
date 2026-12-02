@@ -28,8 +28,7 @@ const SkillBar = ({ skill, percentage, color, icon, projects }: SkillBarProps) =
           <a
             key={index}
             href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(project.link.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
             className="text-[10px] text-blue-500 dark:text-blue-400 hover:text-blue-600 dark:hover:text-blue-300 flex items-center gap-1 transition-colors"
           >
             {project.title}
