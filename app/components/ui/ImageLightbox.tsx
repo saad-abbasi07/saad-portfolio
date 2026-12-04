@@ -1,5 +1,6 @@
 "use client";
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { FiX, FiZoomIn, FiZoomOut, FiDownload } from 'react-icons/fi';
@@ -20,13 +21,23 @@ export default function ImageLightbox({ isOpen, onClose, imageSrc, imageAlt, tit
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const { theme } = useTheme();
 
-  // Reset state when lightbox opens/closes
+  const handleClose = useCallback(() => {
+    setZoomLevel(1);
+    setPosition({ x: 0, y: 0 });
+    setIsDragging(false);
+    onClose();
+  }, [onClose]);
+
   useEffect(() => {
-    if (isOpen) {
-      setZoomLevel(1);
-      setPosition({ x: 0, y: 0 });
-    }
-  }, [isOpen]);
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') handleClose();
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, handleClose]);
 
   const handleWheel = (e: React.WheelEvent) => {
     e.preventDefault();
@@ -69,7 +80,9 @@ export default function ImageLightbox({ isOpen, onClose, imageSrc, imageAlt, tit
     setPosition({ x: 0, y: 0 });
   };
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -77,7 +90,7 @@ export default function ImageLightbox({ isOpen, onClose, imageSrc, imageAlt, tit
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-50 flex items-center justify-center"
-          onClick={onClose}
+          onClick={handleClose}
         >
           {/* Backdrop */}
           <div className="absolute inset-0 bg-black/90 backdrop-blur-sm" />
@@ -89,7 +102,12 @@ export default function ImageLightbox({ isOpen, onClose, imageSrc, imageAlt, tit
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="relative w-full h-full flex flex-col"
-            onClick={(e) => e.stopPropagation()}
+            onClick={(event) => {
+              event.stopPropagation();
+              if (!(event.target instanceof Element && event.target.closest('img, button'))) {
+                handleClose();
+              }
+            }}
           >
             {/* Header */}
             <div className={`flex items-center justify-between p-4 border-b ${
@@ -133,7 +151,7 @@ export default function ImageLightbox({ isOpen, onClose, imageSrc, imageAlt, tit
                   <FiZoomOut className="text-lg" />
                 </button>
                 <button
-                  onClick={onClose}
+                  onClick={handleClose}
                   className={`p-2 rounded-lg transition-colors ${
                     theme === 'dark' 
                       ? 'hover:bg-gray-700 text-gray-400' 
@@ -170,7 +188,7 @@ export default function ImageLightbox({ isOpen, onClose, imageSrc, imageAlt, tit
                     alt={imageAlt}
                     width={1200}
                     height={800}
-                    className="max-w-full max-h-full object-contain"
+                    className="h-auto w-auto max-w-[calc(100vw-2rem)] max-h-[calc(100vh-8rem)] object-contain"
                     draggable={false}
                   />
                 </motion.div>
@@ -213,6 +231,7 @@ export default function ImageLightbox({ isOpen, onClose, imageSrc, imageAlt, tit
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
